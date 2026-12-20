@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachin Bangarwa | Flutter Developer</title>
+  <meta name="description" content="Flutter Developer with 1.6+ years of experience building scalable Android and iOS applications. Skilled in Flutter, REST APIs, Firebase, payment integrations, MethodChannels, and state management." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#0b0d14',
+            card: '#131620',
+            cardHover: '#171b28',
+            indigoBtn: '#7c83ff',
+            indigoBtnHover: '#6b72f5',
+            cyanAccent: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       AMBIENT MESH BACKGROUND & CUSTOM VISUAL POLISH
+       ===================================================================== */
+    body {
+      background-color: #0b0d14;
+      color: #f1f5f9;
+    }
+
+    .ambient-mesh {
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 20%, rgba(13, 148, 136, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 55% at 85% 25%, rgba(109, 40, 217, 0.20), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 60%, rgba(79, 70, 229, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 20% 85%, rgba(6, 182, 212, 0.12), transparent 65%);
+    }
+
+    .hero-name-gradient {
+      background: linear-gradient(95deg, #8b8dff 0%, #7c83ff 42%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 131, 255, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Subtle animated pulse for live production dots */
+    @keyframes softGlow {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+      50% { opacity: 0.55; box-shadow: 0 0 3px rgba(56, 189, 248, 0.3); }
+    }
+    .live-dot {
+      animation: softGlow 2.4s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       CLEAN PRINT-TO-PDF STYLES (PRINTS ONLY THE ATS RESUME SHEET)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      /* Hide all website chrome, modals chrome, floating buttons */
+      body > *:not(#resume-modal) {
+        display: none !important;
+      }
+      #resume-modal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        backdrop-filter: none !important;
+      }
+      #resume-modal-toolbar,
+      .no-print {
+        display: none !important;
+      }
+      #resume-modal-container {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #printable-resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        color: #0f172a !important;
+      }
+      .resume-section {
+        page-break-inside: avoid;
+      }
+      #printable-resume-sheet a {
+        color: #0369a1 !important;
+        text-decoration: underline !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-100 font-sans antialiased selection:bg-[#7c83ff]/30 selection:text-white overflow-x-hidden">
+
+  <!-- Fixed Ambient Teal & Purple Mesh Backdrop -->
+  <div class="pointer-events-none fixed inset-0 -z-10 ambient-mesh"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. FLOATING GLASSMORPHIC NAVBAR                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-[#0b0d14]/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+
+      <!-- Left: Brand Identity -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#151926] text-indigo-300 shadow-inner transition group-hover:border-[#7c83ff]/50 group-hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold tracking-tight text-white sm:text-[15px]">Sachin Bangarwa</span>
+            <span class="hidden items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 sm:inline-flex">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 live-dot"></span>
+              Available for projects
+            </span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">Flutter Developer</span>
+        </div>
+      </a>
+
+      <!-- Center: Floating Pill Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 rounded-full border border-white/10 bg-[#131620]/90 p-1.5 shadow-lg shadow-black/30 lg:flex">
+        <a href="#home" data-section="home" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-white bg-white/10 transition">Home</a>
+        <a href="#about" data-section="about" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">About</a>
+        <a href="#skills" data-section="skills" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">Skills</a>
+        <a href="#experience" data-section="experience" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">Experience</a>
+        <a href="#projects" data-section="projects" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">Projects</a>
+        <a href="#contact" data-section="contact" class="nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="open-resume-trigger rounded-xl border border-white/10 bg-[#161a26] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-[#1e2333] hover:text-white sm:px-4">
+          Resume
+        </button>
+        <a href="#contact" class="hidden rounded-xl bg-indigoBtn px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-indigoBtn/25 transition hover:bg-indigoBtnHover sm:inline-flex">
+          Let's Talk
+        </a>
+        <a href="#about" aria-label="About Sachin Bangarwa" class="hidden h-9 w-9 items-center justify-center rounded-full bg-[#e0e4ff] text-[#282d5e] shadow-sm transition hover:scale-105 hover:bg-white sm:inline-flex">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1a1 1 0 001 1h12a1 1 0 001-1v-1c0-2.761-3.134-5-7-5z"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#131620] text-slate-300 lg:hidden">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#0d1019]/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">Home</a>
+        <a href="#about" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">About</a>
+        <a href="#skills" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">Skills</a>
+        <a href="#experience" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">Experience</a>
+        <a href="#projects" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">Projects</a>
+        <a href="#contact" class="mobile-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5">Contact</a>
+        <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
+          <button type="button" class="open-resume-trigger flex-1 rounded-xl border border-white/10 bg-[#161a26] py-2.5 text-xs font-semibold text-white">View Resume</button>
+          <a href="#contact" class="mobile-link flex-1 rounded-xl bg-indigoBtn py-2.5 text-center text-xs font-semibold text-slate-950">Let's Talk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (CENTERED LAYOUT)                                     -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative flex min-h-[88vh] flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <!-- Top Status Pill -->
+        <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/90 px-4 py-2 text-[11px] font-semibold tracking-wider text-slate-300 shadow-lg shadow-black/25 backdrop-blur-md">
+          <span class="h-2 w-2 rounded-full bg-cyanAccent live-dot"></span>
+          <span>&#10024; OPEN TO NEW OPPORTUNITIES &bull; FLUTTER &amp; DART SPECIALIST</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[66px] lg:leading-[1.1]">
+          Hi, I'm <span class="hero-name-gradient">Sachin Bangarwa.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-5 text-lg font-medium text-slate-200 sm:text-2xl">
+          Flutter Developer <span class="mx-1.5 text-slate-500">|</span> Building Scalable Android &amp; iOS Experiences
+        </p>
+
+        <!-- Centered Bio -->
+        <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base sm:leading-7">
+          Flutter Developer with 1.6+ years of experience building scalable Android and iOS applications. Skilled in Flutter, REST APIs, Firebase, payment integrations, MethodChannels, state management, and performance optimization. Passionate about clean code and user-focused design.
+        </p>
+
+        <!-- 3 Centered CTA Buttons -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-indigoBtn px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-indigoBtn/25 transition hover:-translate-y-0.5 hover:bg-indigoBtnHover">
+            <span>View My Projects</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#151824]/90 px-6 py-3.5 text-sm font-semibold text-slate-100 shadow-md transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#1c2030]">
+            <span>Let's Talk</span>
+            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </a>
+          <button type="button" class="open-resume-trigger inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#11141e]/95 px-6 py-3.5 text-sm font-semibold text-slate-100 shadow-md transition hover:-translate-y-0.5 hover:border-cyanAccent/40 hover:bg-[#181d2c]">
+            <span>Download Resume</span>
+            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Floating Tech Stack Pill Badges (2 Rows) -->
+        <div class="mt-11 flex flex-col items-center gap-2.5">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/85 px-4 py-1.5 text-xs font-medium text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>Flutter (Android &amp; iOS)
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/85 px-4 py-1.5 text-xs font-medium text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>Dart &amp; Kotlin
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/85 px-4 py-1.5 text-xs font-medium text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-purple-400"></span>Firebase &amp; SQLite
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/85 px-4 py-1.5 text-xs font-medium text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>BLoC / GetX / Provider
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#131620]/85 px-4 py-1.5 text-xs font-medium text-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>RevenueCat, Razorpay &amp; ML Kit
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECTION 01 // ABOUT ME & EDUCATION                                 -->
+    <!-- ===================================================================== -->
+    <section id="about" class="reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">01 // ABOUT ME</p>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">Engineering Philosophy &amp; Background</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Focused on building resilient, secure, and maintainable cross-platform applications with production-grade reliability.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- About Philosophy Card -->
+        <div class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl backdrop-blur-sm sm:p-8 lg:col-span-7">
+          <h3 class="text-lg font-bold text-white">Architecting Production-Grade Flutter Apps</h3>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+            With 1.6+ years of hands-on Flutter experience across Android and iOS, I build scalable, responsive mobile applications backed by clean architecture and reliable state management. My work spans mental wellness &amp; habit recovery apps, interactive social &amp; mini-game platforms, multi-role learning portals, and offline-first health &amp; utility tools.
+          </p>
+          <p class="mt-3.5 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+            I prioritize MVVM, Repository Pattern, and Clean Architecture with BLoC, GetX, and Provider, alongside native MethodChannels, home-screen widgets, RevenueCat &amp; Razorpay integrations, Google ML Kit, and Firebase Crashlytics monitoring.
+          </p>
+
+          <!-- Quick Contact Links Strip -->
+          <div class="mt-6 grid grid-cols-1 gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyanAccent/10 text-cyanAccent">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] text-slate-400">Location</p>
+                <p class="truncate text-xs font-semibold text-white">Churu, Rajasthan</p>
+              </div>
+            </div>
+            <a href="mailto:sachinbangarwa074@gmail.com" class="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-2.5 transition hover:border-cyanAccent/40">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigoBtn/15 text-indigo-300">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] text-slate-400">Email</p>
+                <p class="truncate text-xs font-semibold text-white">sachinbangarwa074@gmail.com</p>
+              </div>
+            </a>
+            <a href="tel:+918619012281" class="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-2.5 transition hover:border-cyanAccent/40">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] text-slate-400">Phone</p>
+                <p class="truncate text-xs font-semibold text-white">+91 8619012281</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-2.5">
+              <a href="https://linkedin.com/in/sachin-bangarwa-a37a89360" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-lg border border-white/10 bg-white/5 py-1.5 text-center text-xs font-semibold text-slate-200 transition hover:border-cyanAccent/50 hover:text-cyanAccent">LinkedIn ↗</a>
+              <a href="https://github.com/SachinBangarwa" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-lg border border-white/10 bg-white/5 py-1.5 text-center text-xs font-semibold text-slate-200 transition hover:border-indigoBtn/60 hover:text-indigo-300">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Core Focus Column -->
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <!-- Education & Training Card -->
+          <div class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl backdrop-blur-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyanAccent">Education &amp; Training</span>
+              <span class="rounded-full border border-indigoBtn/30 bg-indigoBtn/15 px-3 py-0.5 font-mono text-[11px] font-medium text-indigo-200">Jun 2023 &ndash; Sept 2026</span>
+            </div>
+            <div class="mt-4 flex items-start gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#1a1f2e] text-indigo-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Tilak College Rampura Beri - Raj</h3>
+                <p class="mt-1 text-sm font-medium text-cyanAccent">Bachelor of Science (B.Sc.)</p>
+                <p class="mt-2 text-xs text-slate-300"><span class="font-semibold text-indigo-300">Codexia Academy</span> &mdash; Flutter &amp; Dart Training</p>
+                <p class="mt-0.5 text-[11px] text-slate-400">Sirsi, Bhiwani, Haryana &bull; May 2024 &ndash; Jan 2025</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain Specialization Card -->
+          <div class="flex-1 rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl backdrop-blur-sm">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Domain Strengths</span>
+            <ul class="mt-4 space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-cyanAccent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Clean Architecture &amp; State: BLoC, GetX, Provider, MVVM &amp; Repository Pattern</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-cyanAccent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Native &amp; On-Device AI: MethodChannels, Home Widgets, CustomPainter &amp; Google ML Kit</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-cyanAccent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Monetization &amp; APIs: RevenueCat, Razorpay, REST, GraphQL, WebSockets &amp; SQLite</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION 02 // CORE EXPERTISE (INTERACTIVE SKILLS MATRIX)           -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">02 // CORE EXPERTISE</p>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">Technical Arsenal &amp; Skills</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Search or filter across languages, Flutter architecture, APIs, databases, native integrations, and DevOps tooling.
+        </p>
+      </div>
+
+      <!-- Search + Category Filter Pills -->
+      <div class="mb-8 flex flex-col items-center justify-between gap-4 lg:flex-row">
+        <div id="skill-filter-pills" class="flex flex-wrap justify-center gap-2 lg:justify-start">
+          <button type="button" data-group="All" class="skill-pill rounded-full bg-indigoBtn px-4 py-1.5 text-xs font-semibold text-slate-950 transition">All</button>
+          <button type="button" data-group="Core" class="skill-pill rounded-full border border-white/10 bg-card px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white">Core &amp; Architecture</button>
+          <button type="button" data-group="Backend" class="skill-pill rounded-full border border-white/10 bg-card px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white">Databases &amp; APIs</button>
+          <button type="button" data-group="Native" class="skill-pill rounded-full border border-white/10 bg-card px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white">Native, Payments &amp; ML</button>
+          <button type="button" data-group="DevOps" class="skill-pill rounded-full border border-white/10 bg-card px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white">CI/CD, Testing &amp; Tools</button>
+        </div>
+
+        <div class="relative w-full max-w-sm lg:w-72">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="skill-search-input" type="text" placeholder="Search skills (BLoC, RevenueCat, GraphQL...)" class="w-full rounded-xl border border-white/10 bg-card py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-500 focus:border-indigoBtn focus:outline-none focus:ring-2 focus:ring-indigoBtn/20" />
+        </div>
+      </div>
+
+      <!-- Skills Matrix Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="skills-empty" class="hidden rounded-2xl border border-dashed border-white/15 bg-card/50 p-10 text-center text-sm text-slate-400">
+        No matching skills found. Try clearing your search term.
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECTION 03 // CAREER TIMELINE (WORK EXPERIENCE)                    -->
+    <!-- ===================================================================== -->
+    <section id="experience" class="reveal mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">03 // CAREER TIMELINE</p>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">Work Experience</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          1.6+ years of mobile engineering experience across scalable consumer apps, payment integrations, and structured Flutter architectures.
+        </p>
+      </div>
+
+      <!-- Vertical Dark-Glass Timeline -->
+      <div class="relative space-y-8 before:absolute before:left-[15px] before:top-3 before:h-[calc(100%-24px)] before:w-px before:bg-gradient-to-b before:from-indigoBtn before:via-cyanAccent/50 before:to-transparent sm:before:left-[19px]">
+
+        <!-- Role 1: Easymobile Recharge -->
+        <article class="relative pl-11 sm:pl-14">
+          <div class="absolute left-[7px] top-6 flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 border-cyanAccent bg-canvas sm:left-[11px]">
+            <span class="h-2 w-2 rounded-full bg-cyanAccent live-dot"></span>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl transition hover:border-indigoBtn/40 sm:p-7">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-xl font-bold text-white">Easymobile Recharge</h3>
+                <p class="text-sm font-medium text-cyanAccent">Flutter Developer</p>
+              </div>
+              <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-cyanAccent/30 bg-cyanAccent/10 px-3 py-1 font-mono text-xs font-medium text-cyan-200">
+                Jan 2026 &ndash; Present
+              </span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyanAccent"></span><span>Developing scalable Flutter applications using Dart, REST APIs, Firebase, local database, and state management.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyanAccent"></span><span>Building responsive UIs and reusable widget systems for consistent cross-device user experiences.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyanAccent"></span><span>Driving debugging, performance optimization, and complex feature implementation in production builds.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 2: MarwarPay Info Solutions Pvt Ltd -->
+        <article class="relative pl-11 sm:pl-14">
+          <div class="absolute left-[7px] top-6 flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 border-indigoBtn bg-canvas sm:left-[11px]">
+            <span class="h-2 w-2 rounded-full bg-indigoBtn"></span>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl transition hover:border-indigoBtn/40 sm:p-7">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-xl font-bold text-white">MarwarPay Info Solutions Pvt Ltd</h3>
+                <p class="text-sm font-medium text-indigo-300">Flutter Developer</p>
+              </div>
+              <span class="inline-flex w-fit items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs font-medium text-slate-300">
+                May 2025 &ndash; Nov 2025
+              </span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigoBtn"></span><span>Developed Flutter applications using Dart, REST APIs, and structured architecture.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigoBtn"></span><span>Integrated payment gateways, Firebase services, local storage, and push notifications.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigoBtn"></span><span>Implemented predictable state management and responsive UI development across Android &amp; iOS.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 3: TechQrt Solutions Pvt Ltd -->
+        <article class="relative pl-11 sm:pl-14">
+          <div class="absolute left-[7px] top-6 flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 border-slate-500 bg-canvas sm:left-[11px]">
+            <span class="h-2 w-2 rounded-full bg-slate-400"></span>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl transition hover:border-indigoBtn/40 sm:p-7">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-xl font-bold text-white">TechQrt Solutions Pvt Ltd</h3>
+                <p class="text-sm font-medium text-indigo-300">Flutter Developer Intern</p>
+              </div>
+              <span class="inline-flex w-fit items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs font-medium text-slate-300">
+                Feb 2025 &ndash; April 2025
+              </span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span><span>Developed Flutter applications using Dart, GetX, and MVVM architecture.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span><span>Gained hands-on experience in GraphQL API integration and asynchronous data handling.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span><span>Worked with Git, CI/CD pipelines, and application build &amp; deployment workflows.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION 04 // FEATURED PROJECTS (2-COLUMN RICH CARDS)              -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">04 // FEATURED PROJECTS</p>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">Production Applications</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Explore shipped and completed mobile applications. Click <span class="text-slate-200 font-medium">View Architecture Specs</span> on any project for a deep dive.
+        </p>
+      </div>
+
+      <!-- 2-Column Rich Project Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 gap-7 lg:grid-cols-2"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SECTION 05 // BY THE NUMBERS (QUANTIFIABLE ENGINEERING IMPACT)     -->
+    <!-- ===================================================================== -->
+    <section id="impact" class="reveal mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-indigo-300">05 // BY THE NUMBERS</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px]">Quantifiable Engineering Impact</h2>
+        <p class="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+          Verified engineering milestones across production Flutter apps, on-device AI, and offline-first mobile architectures.
+        </p>
+      </div>
+
+      <!-- 6-Card Horizontal Responsive Grid -->
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <!-- Card 1 -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12151f]/90 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#171b28]">
+          <span class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">7+</span>
+          <span class="mt-2 text-xs font-medium text-slate-400">Projects Built (4 Live)</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12151f]/90 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-cyanAccent/40 hover:bg-[#171b28]">
+          <span class="text-2xl font-extrabold tracking-tight text-cyanAccent sm:text-3xl">1.6+</span>
+          <span class="mt-2 text-xs font-medium text-slate-400">Years Experience</span>
+        </div>
+
+        <!-- Card 3 (Softly Highlighted Violet Border) -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-purple-400/45 bg-[#171826]/95 px-4 py-7 text-center shadow-xl shadow-purple-950/30 ring-1 ring-purple-400/15 transition duration-300 hover:-translate-y-1 hover:border-purple-300/70">
+          <span class="text-xl font-extrabold tracking-tight text-purple-300 sm:text-2xl">Android &amp; iOS</span>
+          <span class="mt-2 text-xs font-medium text-slate-300">Cross-Platform Apps</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12151f]/90 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#171b28]">
+          <span class="text-lg font-extrabold tracking-tight text-white sm:text-xl">RevenueCat</span>
+          <span class="mt-2 text-xs font-medium text-slate-400">&amp; Razorpay Billing</span>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12151f]/90 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-indigoBtn/50 hover:bg-[#171b28]">
+          <span class="text-lg font-extrabold tracking-tight text-indigo-400 sm:text-xl">ML Kit</span>
+          <span class="mt-2 text-xs font-medium text-slate-400">On-Device AI &amp; OCR</span>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12151f]/90 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-cyanAccent/40 hover:bg-[#171b28]">
+          <span class="text-lg font-extrabold tracking-tight text-cyanAccent sm:text-xl">SQLite</span>
+          <span class="mt-2 text-xs font-medium text-slate-400">&amp; Firebase Ecosystem</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SECTION 06 // CONTACT                                              -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="reveal mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">06 // GET IN TOUCH</p>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">Let's Build Something Exceptional</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Available for Flutter Developer roles, Android &amp; iOS app development, and clean-architecture mobile consulting.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Direct Contact Cards -->
+        <div class="space-y-3.5 lg:col-span-5">
+          <!-- Email -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-card/90 p-4 transition hover:border-indigoBtn/40">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigoBtn/15 text-indigo-300">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-slate-400">Email</p>
+                <a href="mailto:sachinbangarwa074@gmail.com" class="block truncate text-sm font-semibold text-white hover:text-cyanAccent">sachinbangarwa074@gmail.com</a>
+              </div>
+            </div>
+            <button type="button" data-copy="sachinbangarwa074@gmail.com" class="copy-action shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-cyanAccent/50 hover:text-cyanAccent">Copy</button>
+          </div>
+
+          <!-- Phone / WhatsApp -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-card/90 p-4 transition hover:border-emerald-500/40">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-slate-400">Phone / WhatsApp</p>
+                <a href="https://wa.me/918619012281" target="_blank" rel="noopener noreferrer" class="block truncate text-sm font-semibold text-white hover:text-emerald-400">+91 8619012281</a>
+              </div>
+            </div>
+            <button type="button" data-copy="+91 8619012281" class="copy-action shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-emerald-400/50 hover:text-emerald-300">Copy</button>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-card/90 p-4 transition hover:border-cyanAccent/40">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyanAccent/15 text-cyanAccent">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-slate-400">LinkedIn</p>
+                <a href="https://linkedin.com/in/sachin-bangarwa-a37a89360" target="_blank" rel="noopener noreferrer" class="block truncate text-sm font-semibold text-white hover:text-cyanAccent">sachin-bangarwa-a37a89360</a>
+              </div>
+            </div>
+            <a href="https://linkedin.com/in/sachin-bangarwa-a37a89360" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-cyanAccent/50 hover:text-cyanAccent">Open ↗</a>
+          </div>
+
+          <!-- GitHub -->
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-card/90 p-4 transition hover:border-indigoBtn/40">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-slate-200">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-slate-400">GitHub</p>
+                <a href="https://github.com/SachinBangarwa" target="_blank" rel="noopener noreferrer" class="block truncate text-sm font-semibold text-white hover:text-indigo-300">github.com/SachinBangarwa</a>
+              </div>
+            </div>
+            <a href="https://github.com/SachinBangarwa" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-indigoBtn/50 hover:text-indigo-300">Open ↗</a>
+          </div>
+
+          <!-- Location -->
+          <div class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-card/90 p-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-purple-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium text-slate-400">Base Location</p>
+              <p class="text-sm font-semibold text-white">Churu, Rajasthan, India</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Message Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="rounded-2xl border border-white/10 bg-card/90 p-6 shadow-xl sm:p-8">
+            <h3 class="text-lg font-bold text-white">Send a Direct Message</h3>
+            <p class="mt-1 text-xs text-slate-400">Fill out the details below and get an instant response via email.</p>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="cf-name" class="mb-1.5 block text-xs font-medium text-slate-300">Your Name</label>
+                <input id="cf-name" type="text" required placeholder="Alex Rivera" class="w-full rounded-xl border border-white/10 bg-[#0d1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigoBtn focus:outline-none focus:ring-2 focus:ring-indigoBtn/20" />
+              </div>
+              <div>
+                <label for="cf-email" class="mb-1.5 block text-xs font-medium text-slate-300">Your Email</label>
+                <input id="cf-email" type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-white/10 bg-[#0d1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigoBtn focus:outline-none focus:ring-2 focus:ring-indigoBtn/20" />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="cf-subject" class="mb-1.5 block text-xs font-medium text-slate-300">Subject</label>
+              <input id="cf-subject" type="text" required placeholder="Flutter Developer Role / Project Consultation" class="w-full rounded-xl border border-white/10 bg-[#0d1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigoBtn focus:outline-none focus:ring-2 focus:ring-indigoBtn/20" />
+            </div>
+
+            <div class="mt-4">
+              <label for="cf-message" class="mb-1.5 block text-xs font-medium text-slate-300">Message</label>
+              <textarea id="cf-message" rows="4" required placeholder="Hi Sachin, let's connect about..." class="w-full resize-none rounded-xl border border-white/10 bg-[#0d1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigoBtn focus:outline-none focus:ring-2 focus:ring-indigoBtn/20"></textarea>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" class="open-resume-trigger text-xs font-medium text-cyanAccent hover:underline">Need my PDF resume? Open Viewer →</button>
+              <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-indigoBtn px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-indigoBtn/25 transition hover:bg-indigoBtnHover">
+                <span>Send Message</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>&copy; <span id="footer-year"></span> Sachin Bangarwa. Flutter Developer.</p>
+      <p class="font-mono">Android &bull; iOS &bull; Flutter &bull; Churu, Rajasthan</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING GREEN CHAT BUTTON + QUICK CONTACT POPOVER                    -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- Popover Menu -->
+    <div id="chat-popover" class="hidden w-64 origin-bottom-right rounded-2xl border border-white/15 bg-[#131620]/95 p-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl">
+      <div class="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
+        <div>
+          <p class="text-xs font-bold text-white">Quick Connect</p>
+          <p class="text-[11px] text-slate-400">Replies typically within hours</p>
+        </div>
+        <button id="close-chat-popover" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white/5 hover:text-white" aria-label="Close quick chat">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <a href="https://wa.me/918619012281?text=Hi%20Sachin%2C%20I%20saw%20your%20Flutter%20portfolio%20and%20would%20love%20to%20connect." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>Chat on WhatsApp</span>
+        </a>
+        <a href="mailto:sachinbangarwa074@gmail.com" class="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyanAccent/40 hover:text-cyanAccent">
+          <span class="h-2 w-2 rounded-full bg-cyanAccent"></span>
+          <span>Send an Email</span>
+        </a>
+        <button type="button" class="open-resume-trigger flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left text-xs font-semibold text-slate-200 transition hover:border-indigoBtn/50 hover:text-indigo-300">
+          <span class="h-2 w-2 rounded-full bg-indigoBtn"></span>
+          <span>View / Print Resume</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Green Button -->
+    <button id="floating-chat-btn" type="button" aria-label="Quick Contact Options" class="flex h-13 w-13 items-center justify-center rounded-full bg-[#22c55e] p-3.5 text-white shadow-xl shadow-emerald-500/30 transition hover:scale-105 hover:bg-emerald-400 focus:outline-none">
+      <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9H7V9h10v2zm-4 3H7v-2h6v2zm4-6H7V6h10v2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ARCHITECTURE SPECS MODAL (MATCHING SCREENSHOT 4)          -->
+  <!-- ===================================================================== -->
+  <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-5" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121520] shadow-2xl">
+
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#1a1f30] text-indigo-300">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="arch-modal-title" class="truncate text-base font-bold text-white sm:text-lg"></h3>
+            <p id="arch-modal-subtitle" class="truncate text-xs font-medium text-cyanAccent"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="arch-prev-btn" type="button" aria-label="Previous Project" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-white/25 hover:text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="arch-next-btn" type="button" aria-label="Next Project" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-white/25 hover:text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button id="arch-close-btn" type="button" aria-label="Close Modal" class="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-rose-400/50 hover:text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Quick-Switcher Pill Bar -->
+      <div id="arch-switcher-bar" class="flex items-center gap-2 overflow-x-auto border-b border-white/10 bg-[#0e111a] px-5 py-3 sm:px-6"></div>
+
+      <!-- Modal Body: Left Phone Mockup + Right 3-Tab Inspector -->
+      <div class="grid flex-1 grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-6 lg:grid-cols-12">
+        <!-- Left Pane: Stylized Dark Smartphone Mockup -->
+        <div class="flex flex-col items-center justify-center lg:col-span-5">
+          <div class="relative w-full max-w-[270px] rounded-[2.2rem] border-[6px] border-[#262b3d] bg-[#0b0e17] p-3 shadow-2xl shadow-black/70">
+            <!-- Phone Dynamic Notch -->
+            <div class="mx-auto mb-3 h-4 w-24 rounded-full bg-[#1a1f2e]"></div>
+            <!-- Dynamic Tailored App UI Screen -->
+            <div id="arch-phone-screen" class="min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#121624] p-3.5"></div>
+            <!-- Bottom Status Pill Inside Phone -->
+            <div class="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#141827] px-3 py-2">
+              <span id="arch-phone-status" class="text-[11px] font-semibold text-cyanAccent"></span>
+              <span class="h-2 w-2 rounded-full bg-cyanAccent live-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pane: 3 Interactive Tabs -->
+        <div class="flex flex-col lg:col-span-7">
+          <!-- Tab Bar -->
+          <div class="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0d1018] p-1">
+            <button type="button" data-tab="overview" class="arch-tab-btn rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white transition">Overview</button>
+            <button type="button" data-tab="architecture" class="arch-tab-btn rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition hover:text-white">Architecture Deep-Dive</button>
+            <button type="button" data-tab="metrics" class="arch-tab-btn rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition hover:text-white">Metrics &amp; Impact</button>
+          </div>
+
+          <!-- Dynamic Tab Content -->
+          <div id="arch-tab-content" class="mt-5 flex-1 space-y-5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between border-t border-white/10 bg-[#0e111a] px-5 py-3.5 sm:px-6">
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-300 sm:inline">&#8592; &#8594;</span>
+          <span>Use arrows to switch projects</span>
+        </div>
+        <button id="arch-done-btn" type="button" class="rounded-xl bg-indigoBtn px-5 py-2 text-xs font-semibold text-slate-950 shadow-md transition hover:bg-indigoBtnHover">
+          Done Exploring
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. EMBEDDED FULL RESUME MODAL + ATS-FRIENDLY PRINT SHEET              -->
+  <!-- ===================================================================== -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden flex-col bg-black/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Sachin Bangarwa Full Resume">
+    <!-- Top Dark Toolbar (Hidden when printing) -->
+    <div id="resume-modal-toolbar" class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0f121c] px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigoBtn/20 text-indigo-300 font-mono text-xs font-bold">CV</span>
+        <div>
+          <p class="text-sm font-bold text-white">Sachin Bangarwa &mdash; Full Resume</p>
+          <p class="text-[11px] text-slate-400">ATS-Friendly Format &bull; Ready for Print / Save as PDF</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="resume-copy-contact-btn" type="button" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyanAccent/50 hover:text-cyanAccent">
+          Copy Contact Info
+        </button>
+        <button id="resume-print-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-indigoBtn px-4 py-2 text-xs font-semibold text-slate-950 shadow-md transition hover:bg-indigoBtnHover">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Print / Save as PDF</span>
+        </button>
+        <button id="resume-close-btn" type="button" aria-label="Close Resume Viewer" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Paper Preview Container -->
+    <div id="resume-modal-container" class="flex-1 overflow-y-auto px-3 py-6 sm:px-6 sm:py-8">
+      <!-- Crisp White ATS-Friendly Resume Sheet -->
+      <article id="printable-resume-sheet" class="mx-auto max-w-[850px] rounded-xl bg-white p-6 text-slate-900 shadow-2xl sm:p-10">
+
+        <!-- Resume Header -->
+        <div class="border-b-2 border-slate-900 pb-4">
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Sachin Bangarwa</h1>
+          <p class="mt-1 text-sm font-semibold text-sky-700">Flutter Developer &bull; Android &amp; iOS Applications</p>
+          <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
+            <span><strong>Phone:</strong> +91 8619012281</span>
+            <span><strong>Location:</strong> Churu, Rajasthan</span>
+            <span><strong>Email:</strong> sachinbangarwa074@gmail.com</span>
+            <span><strong>LinkedIn:</strong> linkedin.com/in/sachin-bangarwa-a37a89360</span>
+            <span><strong>GitHub:</strong> github.com/SachinBangarwa</span>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="resume-section mt-4">
+          <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">Professional Summary</h2>
+          <p class="mt-2 text-xs leading-relaxed text-slate-700">
+            Flutter Developer with 1.6+ years of experience building scalable Android and iOS applications. Skilled in Flutter, REST APIs, Firebase, payment integrations, MethodChannels, state management, and performance optimization. Passionate about clean code and user-focused design.
+          </p>
+        </div>
+
+        <!-- Work Experience -->
+        <div class="resume-section mt-5">
+          <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">Work Experience</h2>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Easymobile Recharge &mdash; <span class="font-semibold text-sky-800">Flutter Developer</span></h3>
+              <span class="text-xs font-semibold text-slate-600">Jan 2026 &ndash; Present</span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed scalable Flutter applications using Dart, REST APIs, Firebase, local database and state management, while working on responsive UI, reusable widgets, debugging, performance optimization and complex feature implementation.</li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">MarwarPay Info Solutions Pvt Ltd &mdash; <span class="font-semibold text-sky-800">Flutter Developer</span></h3>
+              <span class="text-xs font-semibold text-slate-600">May 2025 &ndash; Nov 2025</span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed Flutter applications using Dart, REST APIs and structured architecture, with hands-on experience in payment gateway integration, Firebase, local storage, notifications, state management and responsive UI development.</li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">TechQrt Solutions Pvt Ltd &mdash; <span class="font-semibold text-sky-800">Flutter Developer Intern</span></h3>
+              <span class="text-xs font-semibold text-slate-600">Feb 2025 &ndash; April 2025</span>
+            </div>
+            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed Flutter applications using Dart, GetX and MVVM architecture, while gaining experience in GraphQL API integration, asynchronous data handling, Git, CI/CD pipelines and application build and deployment workflows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="resume-section mt-5">
+          <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">Projects</h2>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Get Over Him (Timer Brk) &mdash; Mental Wellness &amp; Habit Recovery App</h3>
+              <span class="text-xs font-medium text-slate-600">Live</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Architected and deployed a production-ready Flutter application featuring a real-time sobriety timer, dynamic 20-tier milestone engine, and native home-screen widget synchronization.</li>
+              <li>Integrated RevenueCat for subscription monetization, implementing monthly and annual premium plans, entitlement management, and subscription validation.</li>
+              <li>Developed a "Do Not Text" cognitive-behavioral simulation module featuring custom chat animations and session tracking to help users manage impulsive behavior.</li>
+              <li><strong>App Link:</strong> <a href="https://play.google.com/store/apps/details?id=com.linkincity.getover" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline hover:text-sky-900">Google Play</a></li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Sparkly &mdash; Couple &amp; Interactive Social App</h3>
+              <span class="text-xs font-medium text-slate-600">Live</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed a creative image editor and drawing canvas using CustomPainter, draggable text layers, custom fonts, image export and Home Widget integration.</li>
+              <li>Built interactive mini-games including ML Kit drawing recognition, Swipe Cat, Wordle and Thumb Kiss with gesture handling, animations, scoring and haptic feedback.</li>
+              <li>Built an audio player with word/segment-level transcript synchronization, auto-scrolling and offline audio caching.</li>
+              <li><strong>App Link:</strong> <a href="https://play.google.com/store/apps/details?id=app.getsparkly" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline hover:text-sky-900">Google Play</a></li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Let It Go &mdash; No Contact Breakup App</h3>
+              <span class="text-xs font-medium text-slate-600">Live</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed a 33-day guided recovery journey with progressive day unlocking, custom timeline UI, and milestones.</li>
+              <li>Built SOS emergency support flows, trigger tracking, mood journaling, Socket.IO real-time community features, and RevenueCat subscription monetization.</li>
+              <li><strong>App Link:</strong> <a href="https://letitgo.care/app1.php" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline hover:text-sky-900">Live App</a></li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">MyPratham &mdash; Learning Platform</h3>
+              <span class="text-xs font-medium text-slate-600">Live</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed a multi-role learning platform using Flutter, Provider and REST APIs for students, jobs and businesses.</li>
+              <li>Implemented courses, videos, PDFs, quizzes, challenges and job search with filters and pagination.</li>
+              <li>Integrated notifications and multiple user flows to support the platform's learning and job-related features.</li>
+              <li><strong>App Link:</strong> <a href="https://play.google.com/store/apps/details?id=com.mypratham.app" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline hover:text-sky-900">Google Play</a></li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">VastuSnap &mdash; Vastu Audit &amp; Compass Camera App</h3>
+              <span class="text-xs font-medium text-slate-600">Completed</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Built compass-guided camera capture using camera, flutter_compass, sensors_plus, and CustomPainter floor-plan &amp; direction overlays.</li>
+              <li>Implemented full-house and single-space Vastu audit flows, compressed image uploads, server report generation, and Firebase Analytics/Crashlytics.</li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Learn Math (CalcRush) &mdash; Educational Math App</h3>
+              <span class="text-xs font-medium text-slate-600">Completed</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Optimized complex UI and game performance by resolving rendering, animation, audio, ML Kit and responsive-layout issues.</li>
+              <li>Developed the complete gamified math application with progressive difficulty, dynamic question generation and Match-Pairs gameplay.</li>
+              <li>Integrated Google ML Kit Digital Ink Recognition for on-device handwriting-based answer input with a custom drawing keyboard and numeric keypad fallback.</li>
+            </ul>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Food &mdash; Nutrition &amp; Fasting Tracker</h3>
+              <span class="text-xs font-medium text-slate-600">Completed</span>
+            </div>
+            <ul class="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700">
+              <li>Developed an offline-first nutrition and fasting application using SQLite, Repository Pattern and database schema migrations.</li>
+              <li>Built custom CustomPainter-based macro rings, fasting timer and weight projection visualizations with optimized rendering.</li>
+              <li>Implemented meal tracking, calorie/goal calculations, HealthKit &amp; Google Health Connect integration with permission-based fallbacks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="resume-section mt-5">
+          <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">Technical Skills</h2>
+          <div class="mt-2 space-y-1 text-xs leading-relaxed text-slate-700">
+            <p><strong>Languages:</strong> Dart, Kotlin</p>
+            <p><strong>Frameworks:</strong> Flutter, Android SDK</p>
+            <p><strong>State Management:</strong> BLoC, GetX, Provider</p>
+            <p><strong>Architecture:</strong> MVVM, Repository Pattern, Clean Architecture</p>
+            <p><strong>Databases:</strong> Firebase, SQLite, Shared Preferences</p>
+            <p><strong>API Integration:</strong> REST APIs, GraphQL, WebSockets, OAuth 2.0</p>
+            <p><strong>CI/CD &amp; DevOps:</strong> GitHub Actions, Firebase App Distribution</p>
+            <p><strong>Tools:</strong> Android Studio, VS Code, Postman, Firebase Crashlytics</p>
+            <p><strong>Testing:</strong> Widget &amp; Integration Testing</p>
+            <p><strong>Other:</strong> Push Notifications, Deep Links, Localization, MethodChannels, RevenueCat, Razorpay, Google ML Kit</p>
+          </div>
+        </div>
+
+        <!-- Training & Education -->
+        <div class="resume-section mt-5">
+          <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">Training &amp; Education</h2>
+          <div class="mt-2 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">Codexia Academy</span> &mdash; Flutter &amp; Dart Training (Sirsi, Bhiwani, Haryana)
+              </div>
+              <span class="font-semibold text-slate-600">May 2024 &ndash; Jan 2025</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">Tilak College Rampura Beri - Raj</span> &mdash; Bachelor of Science (B.Sc.)
+              </div>
+              <span class="font-semibold text-slate-600">Jun 2023 &ndash; Sept 2026</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-20 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ===================================================================
+      // 2. PROJECTS DATA (7 RICH PROJECTS FOR CARDS + ARCHITECTURE MODAL)
+      // ===================================================================
+      const PROJECTS = [
+        {
+          id: 'get-over-him',
+          shortName: 'Get Over Him',
+          title: 'Get Over Him (Timer Brk)',
+          category: 'Mental Wellness & Habit Recovery',
+          platformBadge: 'Android & iOS',
+          stores: [
+            { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.linkincity.getover' }
+          ],
+          statusLabel: 'Live on Store',
+          phoneStatus: 'Live Production',
+          description: 'Production-ready mental wellness and habit recovery app featuring a real-time sobriety timer, dynamic 20-tier milestone engine, and native home-screen widget sync.',
+          features: [
+            'Real-time sobriety timer & 20-tier milestones',
+            'Native home-screen widget synchronization',
+            'RevenueCat monthly & annual subscriptions',
+            '"Do Not Text" CBT simulation module'
+          ],
+          stack: ['Flutter', 'Dart', 'RevenueCat', 'MethodChannels', 'Home Widgets'],
+          architecture: {
+            state: 'Modular Flutter architecture with persistent timer state, dynamic 20-tier milestone calculation, and native home-screen widget synchronization.',
+            apis: 'RevenueCat SDK for monthly/annual subscription plans, entitlement management, and receipt validation.',
+            security: 'Local session tracking for the "Do Not Text" cognitive-behavioral simulation module and secure entitlement checks.',
+            highlights: [
+              'Native home-screen widget synchronization keeping sobriety progress visible outside the app.',
+              'Custom chat animations and session tracking inside the "Do Not Text" CBT impulse-control module.',
+              'Full RevenueCat paywall, entitlement, and subscription lifecycle integration.'
+            ]
+          },
+          metrics: [
+            { value: '20-Tier', label: 'Milestone Engine' },
+            { value: 'RevenueCat', label: 'Subscription IAP' },
+            { value: 'Home Widget', label: 'Native Sync' },
+            { value: 'Live', label: 'Google Play' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0e1929] via-[#121626] to-[#1a132e] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-cyanAccent">Timer Brk</span>
+                  <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] text-emerald-300">Tier 12/20</span>
+                </div>
+                <div class="mt-2.5 rounded-xl bg-gradient-to-r from-indigoBtn/25 to-cyanAccent/20 p-2.5 border border-white/10 text-center">
+                  <p class="text-[9px] text-slate-300">No-Contact Streak</p>
+                  <p class="text-base font-extrabold text-white">42d : 14h : 09m</p>
+                  <p class="mt-1 text-[9px] text-cyan-300">Widget Synced</p>
+                </div>
+                <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-center text-[8px] text-slate-300">
+                  <div class="rounded-lg bg-white/5 py-1.5">Do Not Text</div>
+                  <div class="rounded-lg bg-white/5 py-1.5">Milestones</div>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-slate-400">Habit Recovery</p>
+                  <p class="text-xs font-bold text-white">Get Over Him</p>
+                </div>
+                <span class="rounded-full bg-cyanAccent/15 px-2 py-0.5 text-[9px] font-semibold text-cyanAccent">Pro Active</span>
+              </div>
+              <div class="rounded-xl border border-indigoBtn/30 bg-gradient-to-br from-indigoBtn/20 to-cyanAccent/10 p-3 text-center">
+                <p class="text-[9px] uppercase tracking-wider text-slate-300">Live Sobriety Timer</p>
+                <p class="mt-1 text-base font-extrabold text-white">42 Days 14 Hrs</p>
+                <div class="mt-2 flex items-center justify-between text-[9px] text-cyan-200">
+                  <span>Milestone 12 / 20</span>
+                  <span>Home Widget ON</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div class="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                  <p class="font-semibold text-white">Do Not Text</p>
+                  <p class="mt-0.5 text-[9px] text-slate-400">CBT Chat Sim</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                  <p class="font-semibold text-white">RevenueCat</p>
+                  <p class="mt-0.5 text-[9px] text-slate-400">Monthly / Annual</p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'sparkly',
+          shortName: 'Sparkly',
+          title: 'Sparkly',
+          category: 'Couple & Interactive Social',
+          platformBadge: 'Android & iOS',
+          stores: [
+            { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=app.getsparkly' }
+          ],
+          statusLabel: 'Live on Store',
+          phoneStatus: 'Live Production',
+          description: 'Interactive couple and social app featuring a CustomPainter drawing canvas, ML Kit mini-games, home-screen widgets, and a transcript-synced audio player.',
+          features: [
+            'CustomPainter canvas & draggable text layers',
+            'ML Kit drawing, Swipe Cat, Wordle & Thumb Kiss',
+            'Transcript-synced audio & offline caching',
+            'Image export & Home Widget integration'
+          ],
+          stack: ['Flutter', 'CustomPainter', 'Google ML Kit', 'AudioPlayer', 'Home Widgets'],
+          architecture: {
+            state: 'Gesture-driven UI state coordinating multi-layer CustomPainter canvases, mini-game scoring loops, and audio playback.',
+            apis: 'Google ML Kit Digital Ink/Drawing Recognition, offline audio caching, and native Home Widget image export.',
+            security: 'Smooth 60fps rendering with haptic feedback, auto-scrolling transcript sync, and custom font rendering.',
+            highlights: [
+              'Creative image editor with draggable text layers, custom fonts, image export, and Home Widget sync.',
+              'Four interactive mini-games: ML Kit drawing recognition, Swipe Cat, Wordle, and Thumb Kiss.',
+              'Word/segment-level transcript-synced audio player with auto-scrolling and offline caching.'
+            ]
+          },
+          metrics: [
+            { value: '4 Games', label: 'Interactive Mini-Games' },
+            { value: 'ML Kit', label: 'Drawing Recognition' },
+            { value: 'Canvas', label: 'CustomPainter Editor' },
+            { value: 'Live', label: 'Google Play' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#19112b] via-[#121424] to-[#0e1a26] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-purple-300">Sparkly Canvas</span>
+                  <span class="rounded bg-cyanAccent/20 px-1.5 py-0.5 text-[9px] text-cyanAccent">Home Widget</span>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-[#13192b] p-2.5 text-center">
+                  <p class="text-[9px] text-slate-300">Mini-Games &bull; Audio Sync</p>
+                  <p class="mt-1 text-xs font-bold text-white">ML Kit Draw &bull; Wordle &bull; Swipe Cat</p>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>CustomPainter</span>
+                  <span class="text-emerald-400">Offline Audio ✓</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-white">Sparkly Studio</p>
+                <span class="rounded-full bg-purple-500/20 px-2 py-0.5 text-[9px] text-purple-200">Couple App</span>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-[#181d2f] p-3">
+                <p class="text-[9px] text-slate-400">Drawing &amp; Text Canvas</p>
+                <p class="mt-1 text-xs font-bold text-white">CustomPainter + Home Widget</p>
+              </div>
+              <div class="space-y-1.5 text-[10px]">
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">ML Kit Mini-Games</span><span class="font-bold text-cyanAccent">4 Modes</span></div>
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">Transcript Audio</span><span class="font-bold text-emerald-400">Synced</span></div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'let-it-go',
+          shortName: 'Let It Go',
+          title: 'Let It Go',
+          category: 'No Contact Breakup Recovery',
+          platformBadge: 'Android & iOS',
+          stores: [
+            { label: 'Live App', url: 'https://letitgo.care/app1.php' }
+          ],
+          statusLabel: 'Live App',
+          phoneStatus: 'Live Production',
+          description: 'No-contact breakup recovery app featuring a 33-day guided journey with progressive day unlocking, SOS emergency support, trigger journaling, and real-time community.',
+          features: [
+            '33-day guided recovery & timeline UI',
+            'SOS emergency support & Ride It Out',
+            'Trigger tracking & mood journaling',
+            'Socket.IO community & RevenueCat IAP'
+          ],
+          stack: ['Flutter', 'GetX', 'Provider', 'SQLite', 'Socket.IO', 'RevenueCat'],
+          architecture: {
+            state: 'Hybrid GetX and Provider state management with local SQLite/GetStorage persistence and progressive 33-day unlock logic.',
+            apis: 'REST APIs, Socket.IO real-time community chat, RevenueCat subscriptions, and Google ML Kit translation.',
+            security: 'Firebase Crashlytics & Analytics, social login (Google, Facebook, Apple), and push notifications.',
+            highlights: [
+              '33-day guided recovery journey with progressive day unlocking, custom timeline UI, and milestones.',
+              'SOS emergency bottom sheet with Ride It Out and My Reasons modules for impulse control.',
+              'Offline-ready SQLite storage paired with Lottie & confetti milestone animations.'
+            ]
+          },
+          metrics: [
+            { value: '33-Day', label: 'Guided Journey' },
+            { value: 'SOS Flow', label: 'Impulse Support' },
+            { value: 'Socket.IO', label: 'Live Community' },
+            { value: 'Live', label: 'letitgo.care' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#13122b] via-[#121625] to-[#0c1d24] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-indigo-300">Let It Go</span>
+                  <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] text-emerald-300">Day 14 / 33</span>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                  <p class="text-[9px] font-semibold text-white">33-Day No-Contact Timeline</p>
+                  <p class="mt-1 text-[8px] text-cyanAccent">Progressive Unlock &bull; Milestones</p>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>SOS Support</span>
+                  <span class="text-purple-300">Socket.IO Live</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-white">Let It Go</p>
+                <span class="rounded-full bg-indigoBtn/20 px-2 py-0.5 text-[9px] text-indigo-300">Day 14 / 33</span>
+              </div>
+              <div class="rounded-xl border border-indigoBtn/30 bg-indigoBtn/15 p-3">
+                <p class="text-[9px] text-slate-300">Guided Recovery Path</p>
+                <p class="mt-1 text-xs font-bold text-white">Custom Timeline &amp; Milestones</p>
+              </div>
+              <div class="space-y-1.5 text-[10px]">
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">SOS / Ride It Out</span><span class="font-bold text-rose-300">Ready</span></div>
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">Mood &amp; Triggers</span><span class="font-bold text-cyanAccent">SQLite</span></div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'mypratham',
+          shortName: 'MyPratham',
+          title: 'MyPratham',
+          category: 'Learning & Jobs Platform',
+          platformBadge: 'Android & iOS',
+          stores: [
+            { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.mypratham.app' }
+          ],
+          statusLabel: 'Live on Store',
+          phoneStatus: 'Live Production',
+          description: 'Multi-role learning and career platform built with Flutter, Provider, and REST APIs connecting students, job seekers, and businesses.',
+          features: [
+            'Multi-role flows (students, jobs, businesses)',
+            'Courses, videos, PDFs, quizzes & challenges',
+            'Job search with filters & pagination',
+            'Push notifications & REST API sync'
+          ],
+          stack: ['Flutter', 'Provider', 'REST APIs', 'Pagination', 'Push Notifications'],
+          architecture: {
+            state: 'Provider state management structuring multi-role user flows, course progress, and paginated job search results.',
+            apis: 'RESTful APIs for courses, video streaming, PDF resources, quizzes, challenges, and filtered job listings.',
+            security: 'Role-based navigation flows, authenticated sessions, and push notification delivery.',
+            highlights: [
+              'Unified learning & career ecosystem supporting students, job seekers, and business accounts.',
+              'Interactive courses, video lessons, PDF viewers, quizzes, and skill challenges.',
+              'High-performance job search with multi-parameter filters and infinite pagination.'
+            ]
+          },
+          metrics: [
+            { value: 'Multi-Role', label: 'Students & Jobs' },
+            { value: 'Provider', label: 'State Architecture' },
+            { value: 'Paginated', label: 'Job & Course Feeds' },
+            { value: 'Live', label: 'Google Play' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0f1c2e] via-[#131726] to-[#1d152a] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-cyanAccent">MyPratham</span>
+                  <span class="rounded bg-indigoBtn/20 px-1.5 py-0.5 text-[9px] text-indigo-300">Provider</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-center text-[8px] text-slate-200">
+                  <div class="rounded-lg bg-white/5 py-2">Courses &amp; PDFs</div>
+                  <div class="rounded-lg bg-white/5 py-2">Job Search</div>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>Quizzes &amp; Challenges</span>
+                  <span class="text-emerald-400">Multi-Role ✓</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-white">MyPratham</p>
+                <span class="rounded-full bg-cyanAccent/15 px-2 py-0.5 text-[9px] text-cyanAccent">Multi-Role</span>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-2.5 text-[10px]">
+                <p class="text-[9px] text-slate-400">Learning Hub</p>
+                <p class="mt-0.5 font-semibold text-white">Videos, PDFs, Quizzes &amp; Challenges</p>
+              </div>
+              <div class="rounded-xl border border-indigoBtn/30 bg-indigoBtn/10 p-3">
+                <p class="text-xs font-bold text-white">Job Search Engine</p>
+                <p class="mt-1 text-[9px] text-slate-300">Filtered &amp; Paginated Listings</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'vastusnap',
+          shortName: 'VastuSnap',
+          title: 'VastuSnap',
+          category: 'Vastu Audit & Compass Camera',
+          platformBadge: 'Android & iOS',
+          stores: [],
+          statusLabel: 'Completed',
+          phoneStatus: 'Completed Build',
+          description: 'Compass-guided Vastu audit application using live camera, device orientation sensors, CustomPainter floor-plan overlays, and automated audit report generation.',
+          features: [
+            'Compass & sensor-guided camera capture',
+            'CustomPainter floor-plan & direction overlays',
+            'Full-house & single-space Vastu audit flows',
+            'Compressed image upload & server reports'
+          ],
+          stack: ['Flutter', 'GetX', 'Camera & Compass', 'CustomPainter', 'Firebase'],
+          architecture: {
+            state: 'GetX controllers managing compass calibration, multi-room audit workflows, and server report polling.',
+            apis: 'RESTful Vastu Audit APIs with compressed image uploads (flutter_image_compress) and Firebase services.',
+            security: 'Google & Apple Sign-In, permission-safe camera/sensor handling, and Firebase Crashlytics monitoring.',
+            highlights: [
+              'Real-time compass & sensor overlay (flutter_compass, sensors_plus) aligned with live camera preview.',
+              'CustomPainter center floor-plan picker and compass overlay guides.',
+              'Supports both full-house Vastu audits and quick single-space checks.'
+            ]
+          },
+          metrics: [
+            { value: 'Live AR', label: 'Compass Camera' },
+            { value: 'CustomPaint', label: 'Floor Plan Overlay' },
+            { value: 'Full Audit', label: 'House & Single Space' },
+            { value: 'Dual OS', label: 'Android & iOS' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0f1726] via-[#131722] to-[#0f2226] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-white">VastuSnap Compass</span>
+                  <span class="rounded-full bg-cyanAccent/20 px-2 py-0.5 text-[9px] text-cyanAccent">NE 45°</span>
+                </div>
+                <div class="flex items-center justify-center rounded-xl bg-[#131a29] py-3">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-cyanAccent text-[10px] font-bold text-cyanAccent">N</div>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>Floor Plan Overlay</span>
+                  <span class="text-emerald-400">Audit Ready</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">VastuSnap</span>
+                <span class="rounded-full bg-cyanAccent/20 px-2 py-0.5 text-[9px] font-semibold text-cyanAccent">N 004°</span>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-[#0d1422] p-3 text-center">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-cyanAccent/60 text-xs font-bold text-cyanAccent">COMPASS</div>
+                <p class="mt-2 text-[9px] text-slate-300">Camera + Sensors + CustomPainter</p>
+              </div>
+              <div class="rounded-xl border border-indigoBtn/30 bg-indigoBtn/15 p-2.5 text-[10px]">
+                <p class="font-semibold text-white">Full House &amp; Single Space</p>
+                <p class="mt-0.5 text-[9px] text-slate-300">Compressed Capture &rarr; Server Report</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'learn-math',
+          shortName: 'Learn Math',
+          title: 'Learn Math (CalcRush)',
+          category: 'Educational Math & ML Kit',
+          platformBadge: 'Android & iOS',
+          stores: [],
+          statusLabel: 'Completed',
+          phoneStatus: 'Completed Build',
+          description: 'Gamified educational math app featuring progressive difficulty, dynamic question generation, Match-Pairs gameplay, and Google ML Kit handwriting recognition.',
+          features: [
+            'Google ML Kit Digital Ink handwriting input',
+            'Custom drawing keyboard & keypad fallback',
+            'Progressive difficulty & Match-Pairs mode',
+            'UI, animation & audio optimization'
+          ],
+          stack: ['Flutter', 'Google ML Kit', 'Custom Drawing UI', 'Game Audio', 'Dart'],
+          architecture: {
+            state: 'Optimized game-loop state handling dynamic question generation, progressive difficulty tiers, and Match-Pairs gameplay.',
+            apis: 'On-device Google ML Kit Digital Ink Recognition with custom drawing canvas and numeric keypad fallback.',
+            security: 'Fully on-device handwriting inference with zero network latency and responsive multi-screen layouts.',
+            highlights: [
+              'Resolved complex rendering, animation, audio, ML Kit, and responsive-layout performance bottlenecks.',
+              'Seamless dual-input experience: write answers by hand with ML Kit or switch to numeric keypad.',
+              'Dynamic math question engine scaling difficulty with player progression.'
+            ]
+          },
+          metrics: [
+            { value: 'ML Kit', label: 'Digital Ink OCR' },
+            { value: 'On-Device', label: 'Zero-Latency Input' },
+            { value: 'Gamified', label: 'Match-Pairs Mode' },
+            { value: '60 FPS', label: 'UI Optimized' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#1b152b] via-[#131725] to-[#0f2128] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-indigo-300">CalcRush</span>
+                  <span class="rounded bg-cyanAccent/20 px-1.5 py-0.5 text-[9px] text-cyanAccent">ML Kit Ink</span>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center">
+                  <p class="text-sm font-extrabold text-white">14 &times; 6 = ?</p>
+                  <p class="mt-1 text-[8px] text-emerald-300">Handwriting Canvas + Keypad</p>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>Match-Pairs</span>
+                  <span class="text-cyanAccent">Dynamic Tiers</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-white">CalcRush Math</p>
+                <span class="rounded-full bg-indigoBtn/20 px-2 py-0.5 text-[9px] text-indigo-300">ML Kit</span>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                <p class="text-[9px] text-slate-400">Level 8 &bull; Speed Round</p>
+                <p class="mt-1 text-lg font-extrabold text-white">24 + 19 = 43</p>
+              </div>
+              <div class="rounded-xl border border-cyanAccent/30 bg-cyanAccent/10 p-2.5 text-[10px]">
+                <p class="font-semibold text-white">Digital Ink Recognition</p>
+                <p class="mt-0.5 text-[9px] text-cyan-200">On-device handwriting + numeric fallback</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'food-tracker',
+          shortName: 'Food Tracker',
+          title: 'Food — Nutrition & Fasting Tracker',
+          category: 'Offline-First Health & Nutrition',
+          platformBadge: 'Android & iOS',
+          stores: [],
+          statusLabel: 'Completed',
+          phoneStatus: 'Completed Build',
+          description: 'Offline-first nutrition and intermittent fasting app built with SQLite, Repository Pattern, schema migrations, CustomPainter macro rings, and HealthKit/Health Connect.',
+          features: [
+            'Offline-first SQLite & schema migrations',
+            'CustomPainter macro rings & fasting timer',
+            'Weight projection visualizations',
+            'HealthKit & Google Health Connect sync'
+          ],
+          stack: ['Flutter', 'SQLite', 'Repository Pattern', 'CustomPainter', 'HealthKit / Connect'],
+          architecture: {
+            state: 'Repository Pattern over local SQLite with versioned database schema migrations for reliable offline-first storage.',
+            apis: 'Apple HealthKit & Google Health Connect integrations with graceful permission-based fallbacks.',
+            security: '100% local-first health data persistence with optimized CustomPainter rendering.',
+            highlights: [
+              'Custom CustomPainter visualizations for macro rings, fasting timer, and weight projection charts.',
+              'Structured SQLite Repository Pattern supporting clean database schema migrations.',
+              'Meal tracking, calorie/goal calculations, and cross-platform health store sync.'
+            ]
+          },
+          metrics: [
+            { value: 'SQLite', label: 'Offline-First DB' },
+            { value: 'Repo Pattern', label: 'Schema Migrations' },
+            { value: 'CustomPaint', label: 'Macro & Fasting UI' },
+            { value: 'Health Sync', label: 'HealthKit & Connect' }
+          ],
+          cardVisual: `
+            <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0e1929] via-[#121626] to-[#0c1d24] p-5">
+              <div class="w-56 rounded-2xl border border-white/15 bg-[#0c101b]/95 p-3.5 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-emerald-300">Nutrition &amp; Fasting</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-slate-200">SQLite</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[8px]">
+                  <div class="rounded-lg bg-cyanAccent/15 py-1.5 text-cyanAccent">Protein</div>
+                  <div class="rounded-lg bg-indigoBtn/20 py-1.5 text-indigo-200">Carbs</div>
+                  <div class="rounded-lg bg-purple-500/20 py-1.5 text-purple-200">Fats</div>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>Fasting: 16:8</span>
+                  <span class="text-emerald-400">HealthKit ✓</span>
+                </div>
+              </div>
+            </div>
+          `,
+          phoneVisual: `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-white">Food &amp; Fasting</p>
+                <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9px] text-emerald-300">Offline SQLite</span>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                <p class="text-[9px] text-slate-400">Daily Calories &amp; Macros</p>
+                <p class="mt-1 text-base font-extrabold text-white">1,840 / 2,100 kcal</p>
+              </div>
+              <div class="space-y-1.5 text-[10px]">
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">Fasting Timer</span><span class="font-bold text-cyanAccent">14h 20m</span></div>
+                <div class="flex justify-between rounded-lg bg-white/5 px-2.5 py-2"><span class="text-slate-300">Health Sync</span><span class="font-bold text-emerald-400">Connected</span></div>
+              </div>
+            </div>
+          `
+        }
+      ];
+
+      // ===================================================================
+      // 3. SKILLS DATA (SEARCHABLE & FILTERABLE MATRIX)
+      // ===================================================================
+      const SKILLS = [
+        {
+          title: 'Languages',
+          group: 'Core',
+          accent: 'text-cyanAccent',
+          items: ['Dart', 'Kotlin']
+        },
+        {
+          title: 'Frameworks',
+          group: 'Core',
+          accent: 'text-indigo-300',
+          items: ['Flutter', 'Android SDK']
+        },
+        {
+          title: 'State Management & Architecture',
+          group: 'Core',
+          accent: 'text-purple-300',
+          items: ['BLoC', 'GetX', 'Provider', 'MVVM', 'Repository Pattern', 'Clean Architecture']
+        },
+        {
+          title: 'Databases & Local Storage',
+          group: 'Backend',
+          accent: 'text-cyanAccent',
+          items: ['Firebase', 'SQLite', 'Shared Preferences']
+        },
+        {
+          title: 'API Integration & Auth',
+          group: 'Backend',
+          accent: 'text-indigo-300',
+          items: ['REST APIs', 'GraphQL', 'WebSockets', 'OAuth 2.0']
+        },
+        {
+          title: 'Native, Monetization & AI',
+          group: 'Native',
+          accent: 'text-emerald-300',
+          items: ['MethodChannels', 'RevenueCat', 'Razorpay', 'Google ML Kit', 'Push Notifications', 'Deep Links', 'Localization']
+        },
+        {
+          title: 'CI/CD & DevOps',
+          group: 'DevOps',
+          accent: 'text-cyanAccent',
+          items: ['GitHub Actions', 'Firebase App Distribution']
+        },
+        {
+          title: 'Tools & Monitoring',
+          group: 'DevOps',
+          accent: 'text-purple-300',
+          items: ['Android Studio', 'VS Code', 'Postman', 'Firebase Crashlytics']
+        },
+        {
+          title: 'Testing',
+          group: 'DevOps',
+          accent: 'text-rose-300',
+          items: ['Widget Testing', 'Integration Testing']
+        }
+      ];
+
+      let activeSkillGroup = 'All';
+      let skillQuery = '';
+
+      // ===================================================================
+      // UTILITY: TOAST NOTIFICATION & CLIPBOARD COPY (IFRAME-SAFE)
+      // ===================================================================
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto flex items-center gap-2 rounded-xl border border-cyanAccent/35 bg-[#131726]/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl backdrop-blur-md transition-all duration-300';
+        toast.innerHTML = `<span class="h-2 w-2 rounded-full bg-cyanAccent"></span><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successMsg || 'Copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+      }
+
+      // ===================================================================
+      // RENDER SKILLS MATRIX
+      // ===================================================================
+      function renderSkills() {
+        const grid = document.getElementById('skills-grid');
+        const empty = document.getElementById('skills-empty');
+        if (!grid || !empty) return;
+
+        const q = skillQuery.trim().toLowerCase();
+        const filtered = SKILLS.map(cat => {
+          if (activeSkillGroup !== 'All' && cat.group !== activeSkillGroup) return null;
+          const matchingItems = q
+            ? cat.items.filter(item => item.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q))
+            : cat.items;
+          if (matchingItems.length === 0) return null;
+          return { ...cat, items: matchingItems };
+        }).filter(Boolean);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(cat => `
+          <div class="rounded-2xl border border-white/10 bg-card/90 p-5 shadow-lg transition hover:border-indigoBtn/40">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">${cat.title}</h3>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-wider ${cat.accent}">${cat.items.length}</span>
+            </div>
+            <div class="mt-3.5 flex flex-wrap gap-1.5">
+              ${cat.items.map(item => `
+                <span class="rounded-lg border border-white/10 bg-[#0e111b] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-cyanAccent/40 hover:text-white">${item}</span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // ===================================================================
+      // RENDER FEATURED PROJECT CARDS
+      // ===================================================================
+      function renderProjectCards() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+
+        grid.innerHTML = PROJECTS.map((p, index) => `
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-card/90 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-indigoBtn/45 hover:bg-cardHover">
+            <!-- Visual Preview Banner -->
+            <div class="relative h-52 w-full overflow-hidden border-b border-white/10">
+              ${p.cardVisual}
+              <span class="absolute right-3 top-3 rounded-full border border-cyanAccent/35 bg-[#0b0d14]/85 px-3 py-1 text-[10px] font-semibold text-cyanAccent backdrop-blur-md">
+                ${p.platformBadge}
+              </span>
+              <span class="absolute bottom-3 left-3 rounded-lg border border-white/15 bg-[#0b0d14]/85 px-2.5 py-1 text-[10px] font-semibold text-slate-200 backdrop-blur-md">
+                ${p.category}
+              </span>
+            </div>
+
+            <!-- Card Content Body -->
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-bold tracking-tight text-white">${p.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-400">${p.description}</p>
+
+              <!-- 2x2 Feature Checklist -->
+              <ul class="mt-4 grid grid-cols-1 gap-2 text-xs text-slate-300 sm:grid-cols-2">
+                ${p.features.map(f => `
+                  <li class="flex items-start gap-2">
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanAccent" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <!-- Tech Stack Chips -->
+              <div class="mt-5 flex flex-wrap gap-1.5">
+                ${p.stack.map(tech => `
+                  <span class="rounded-md border border-white/10 bg-[#0d1018] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300">${tech}</span>
+                `).join('')}
+              </div>
+
+              <!-- Store / Platform Badges -->
+              ${p.stores && p.stores.length > 0 ? `
+                <div class="mt-4 flex flex-wrap gap-2">
+                  ${p.stores.map(store => {
+                    const iconColor = store.label === 'Google Play' ? 'text-emerald-400' : (store.label === 'App Store' ? 'text-slate-200' : 'text-cyanAccent');
+                    return `
+                      <a href="${store.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#181c2a] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-cyanAccent/50 hover:bg-[#1f2538] hover:text-white">
+                        <span class="h-1.5 w-1.5 rounded-full ${iconColor} bg-current"></span>
+                        <span>${store.label} &#8599;</span>
+                      </a>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Bottom Divider Bar -->
+              <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                <button type="button" data-project-index="${index}" class="open-arch-modal inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 transition hover:text-indigo-300">
+                  <span>View Architecture Specs</span>
+                  <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-cyanAccent">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyanAccent live-dot"></span>
+                  ${p.statusLabel}
+                </span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        // Bind modal triggers
+        grid.querySelectorAll('.open-arch-modal').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openArchModal(parseInt(btn.getAttribute('data-project-index'), 10));
+          });
+        });
+      }
+
+      // ===================================================================
+      // ARCHITECTURE SPECS MODAL LOGIC
+      // ===================================================================
+      let currentArchIndex = 0;
+      let currentArchTab = 'overview';
+
+      function renderArchModal() {
+        const p = PROJECTS[currentArchIndex];
+        if (!p) return;
+
+        document.getElementById('arch-modal-title').textContent = p.title;
+        document.getElementById('arch-modal-subtitle').textContent = `${p.category} • ${p.platformBadge}`;
+        document.getElementById('arch-phone-screen').innerHTML = p.phoneVisual;
+        document.getElementById('arch-phone-status').textContent = p.phoneStatus;
+
+        // Render Quick-Switcher Pill Bar
+        const switcher = document.getElementById('arch-switcher-bar');
+        switcher.innerHTML = PROJECTS.map((proj, idx) => {
+          const active = idx === currentArchIndex
+            ? 'bg-indigoBtn text-slate-950 font-semibold shadow-sm'
+            : 'border border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white';
+          return `<button type="button" data-switch-idx="${idx}" class="arch-switch-pill shrink-0 rounded-full px-3.5 py-1.5 text-xs transition ${active}">${proj.shortName}</button>`;
+        }).join('');
+
+        switcher.querySelectorAll('.arch-switch-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentArchIndex = parseInt(btn.getAttribute('data-switch-idx'), 10);
+            renderArchModal();
+          });
+        });
+
+        // Update Tab Styles
+        document.querySelectorAll('.arch-tab-btn').forEach(btn => {
+          const isTab = btn.getAttribute('data-tab') === currentArchTab;
+          btn.className = isTab
+            ? 'arch-tab-btn rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white transition'
+            : 'arch-tab-btn rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition hover:text-white';
+        });
+
+        // Render Selected Tab Pane
+        const content = document.getElementById('arch-tab-content');
+        if (currentArchTab === 'overview') {
+          content.innerHTML = `
+            <p class="text-sm leading-relaxed text-slate-200">${p.description}</p>
+            <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-cyanAccent">Live Store &amp; Platform Deployment</p>
+              <p class="mt-1 text-xs text-slate-400">${p.stores && p.stores.length > 0 ? 'Open or test the live production builds directly:' : 'Completed Flutter build (private / internal distribution).'}</p>
+              ${p.stores && p.stores.length > 0 ? `
+                <div class="mt-3 flex flex-wrap gap-2">
+                  ${p.stores.map(s => {
+                    const dotColor = s.label === 'Google Play' ? 'text-emerald-400' : (s.label === 'App Store' ? 'text-slate-200' : 'text-cyanAccent');
+                    return `
+                      <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0f131f] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-cyanAccent/60 hover:bg-[#192036] hover:text-white">
+                        <span class="h-1.5 w-1.5 rounded-full ${dotColor} bg-current"></span>
+                        <span>${s.label} &#8599;</span>
+                      </a>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">Key Product Features</p>
+              <ul class="mt-3 space-y-2 text-xs text-slate-300">
+                ${p.features.map(f => `
+                  <li class="flex items-center gap-2">
+                    <svg class="h-4 w-4 shrink-0 text-cyanAccent" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        } else if (currentArchTab === 'architecture') {
+          content.innerHTML = `
+            <div class="space-y-3.5">
+              <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">State Management &amp; Pattern</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${p.architecture.state}</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-cyanAccent">APIs, Real-Time &amp; SDK Layer</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${p.architecture.apis}</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-purple-300">Security &amp; Native Integration</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${p.architecture.security}</p>
+              </div>
+              <ul class="space-y-1.5 pl-1 text-xs text-slate-300">
+                ${p.architecture.highlights.map(h => `<li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyanAccent"></span><span>${h}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        } else {
+          content.innerHTML = `
+            <div class="grid grid-cols-2 gap-3.5">
+              ${p.metrics.map(m => `
+                <div class="rounded-xl border border-white/10 bg-[#171b28] p-4 text-center">
+                  <p class="text-xl font-extrabold text-cyanAccent">${m.value}</p>
+                  <p class="mt-1 text-xs text-slate-400">${m.label}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#171b28] p-4">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">Core Tech Stack</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                ${p.stack.map(t => `<span class="rounded-lg border border-indigoBtn/30 bg-indigoBtn/15 px-3 py-1 font-mono text-xs text-indigo-200">${t}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function openArchModal(index) {
+        currentArchIndex = index;
+        currentArchTab = 'overview';
+        const modal = document.getElementById('arch-modal');
+        if (!modal) return;
+        renderArchModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeArchModal() {
+        const modal = document.getElementById('arch-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // ===================================================================
+      // RESUME MODAL LOGIC
+      // ===================================================================
+      function openResumeModal() {
+        const modal = document.getElementById('resume-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeResumeModal() {
+        const modal = document.getElementById('resume-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // ===================================================================
+      // SCROLL SPY FOR FLOATING PILL NAVBAR + REVEAL ANIMATION
+      // ===================================================================
+      function initScrollSpy() {
+        const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
+        const navPills = document.querySelectorAll('.nav-pill');
+
+        function updateActiveNav() {
+          const scrollPos = window.scrollY + 140;
+          let current = 'home';
+          sections.forEach(id => {
+            const sec = document.getElementById(id);
+            if (sec && sec.offsetTop <= scrollPos) {
+              current = id;
+            }
+          });
+          navPills.forEach(pill => {
+            const isActive = pill.getAttribute('data-section') === current;
+            pill.className = isActive
+              ? 'nav-pill rounded-full px-4 py-1.5 text-xs font-semibold text-white bg-white/10 transition'
+              : 'nav-pill rounded-full px-4 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition';
+          });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+      }
+
+      function initScrollReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(e => e.classList.add('visible'));
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(el => obs.observe(el));
+      }
+
+      // ===================================================================
+      // INITIALIZE ALL INTERACTIONS ON DOM READY
+      // ===================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        renderSkills();
+        renderProjectCards();
+        initScrollSpy();
+        initScrollReveal();
+
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Mobile Drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+          mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+          mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+          });
+        }
+
+        // Skills Filter Pills & Live Search
+        document.querySelectorAll('.skill-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeSkillGroup = btn.getAttribute('data-group') || 'All';
+            document.querySelectorAll('.skill-pill').forEach(b => {
+              b.className = 'skill-pill rounded-full border border-white/10 bg-card px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white';
+            });
+            btn.className = 'skill-pill rounded-full bg-indigoBtn px-4 py-1.5 text-xs font-semibold text-slate-950 transition';
+            renderSkills();
+          });
+        });
+
+        const skillInput = document.getElementById('skill-search-input');
+        if (skillInput) {
+          skillInput.addEventListener('input', (e) => {
+            skillQuery = e.target.value;
+            renderSkills();
+          });
+        }
+
+        // Architecture Modal Controls
+        document.getElementById('arch-close-btn').addEventListener('click', closeArchModal);
+        document.getElementById('arch-done-btn').addEventListener('click', closeArchModal);
+        document.getElementById('arch-prev-btn').addEventListener('click', () => {
+          currentArchIndex = (currentArchIndex - 1 + PROJECTS.length) % PROJECTS.length;
+          renderArchModal();
+        });
+        document.getElementById('arch-next-btn').addEventListener('click', () => {
+          currentArchIndex = (currentArchIndex + 1) % PROJECTS.length;
+          renderArchModal();
+        });
+        document.getElementById('arch-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'arch-modal') closeArchModal();
+        });
+        document.querySelectorAll('.arch-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentArchTab = btn.getAttribute('data-tab') || 'overview';
+            renderArchModal();
+          });
+        });
+
+        // Keyboard Navigation for Modals
+        document.addEventListener('keydown', (e) => {
+          const archOpen = !document.getElementById('arch-modal').classList.contains('hidden');
+          const resumeOpen = !document.getElementById('resume-modal').classList.contains('hidden');
+
+          if (e.key === 'Escape') {
+            if (archOpen) closeArchModal();
+            if (resumeOpen) closeResumeModal();
+          } else if (archOpen && e.key === 'ArrowLeft') {
+            currentArchIndex = (currentArchIndex - 1 + PROJECTS.length) % PROJECTS.length;
+            renderArchModal();
+          } else if (archOpen && e.key === 'ArrowRight') {
+            currentArchIndex = (currentArchIndex + 1) % PROJECTS.length;
+            renderArchModal();
+          }
+        });
+
+        // Resume Modal Triggers
+        document.querySelectorAll('.open-resume-trigger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chatPop = document.getElementById('chat-popover');
+            if (chatPop) chatPop.classList.add('hidden');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+            openResumeModal();
+          });
+        });
+        document.getElementById('resume-close-btn').addEventListener('click', closeResumeModal);
+        document.getElementById('resume-print-btn').addEventListener('click', () => window.print());
+        document.getElementById('resume-copy-contact-btn').addEventListener('click', () => {
+          copyToClipboard(
+            'Sachin Bangarwa | Flutter Developer | sachinbangarwa074@gmail.com | +91 8619012281 | Churu, Rajasthan | linkedin.com/in/sachin-bangarwa-a37a89360 | github.com/SachinBangarwa',
+            'Contact details copied!'
+          );
+        });
+
+        // Floating Chat Popover
+        const chatBtn = document.getElementById('floating-chat-btn');
+        const chatPopover = document.getElementById('chat-popover');
+        const closeChatBtn = document.getElementById('close-chat-popover');
+        if (chatBtn && chatPopover) {
+          chatBtn.addEventListener('click', () => chatPopover.classList.toggle('hidden'));
+        }
+        if (closeChatBtn && chatPopover) {
+          closeChatBtn.addEventListener('click', () => chatPopover.classList.add('hidden'));
+        }
+
+        // Copy Buttons in Contact Section
+        document.querySelectorAll('.copy-action').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-copy');
+            if (val) copyToClipboard(val, `Copied: ${val}`);
+          });
+        });
+
+        // Contact Form Submission
+        const form = document.getElementById('contact-form');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('cf-name').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const subject = document.getElementById('cf-subject').value.trim();
+            const msg = document.getElementById('cf-message').value.trim();
+            if (!name || !email || !subject || !msg) {
+              showToast('Please complete all fields.');
+              return;
+            }
+            showToast('Message ready! Opening your email client...');
+            const body = encodeURIComponent(`Hi Sachin,\n\n${msg}\n\nBest regards,\n${name} (${email})`);
+            window.location.href = `mailto:sachinbangarwa074@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+            form.reset();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
